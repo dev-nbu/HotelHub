@@ -1,0 +1,50 @@
+@model IReadOnlyList<HotelHub.Services.Hotels.HotelListItem>
+@{
+    ViewData["Title"] = "Хотели";
+}
+
+<div class="d-flex flex-wrap gap-3 align-items-center justify-content-between mb-4">
+    <div>
+        <h1 class="h3 fw-bold mb-1">Хотели</h1>
+        <p class="text-secondary mb-0">Всички хотели във веригата. Отвори хотел, за да управляваш стаите и цените му.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">+ Нов хотел</a>
+</div>
+
+@if (Model.Count == 0) {
+    <div class="admin-table-box p-4 text-secondary">
+        Все още няма хотели. Добави първия с „+ Нов хотел“.
+    </div>
+}
+else {
+    <div class="admin-table-box">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Име</th>
+                    <th>Град</th>
+                    <th>Звезди</th>
+                    <th>Стаи</th>
+                    <th>Телефон</th>
+                    <th class="text-end">Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var h in Model) {
+                    <tr>
+                        <td><a class="fw-semibold" asp-action="Details" asp-route-id="@h.Id">@h.Name</a></td>
+                        <td>@h.City</td>
+                        <td>@(h.Stars is int s ? new string('★', s) : "—")</td>
+                        <td>@h.RoomsCount</td>
+                        <td class="text-secondary">@(h.Phone ?? "—")</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-link" asp-action="Details" asp-route-id="@h.Id">Отвори</a>
+                            <a class="btn btn-sm btn-link" asp-action="Edit" asp-route-id="@h.Id">Редактирай</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p class="small text-secondary mt-2">Общо: @Model.Count</p>
+}

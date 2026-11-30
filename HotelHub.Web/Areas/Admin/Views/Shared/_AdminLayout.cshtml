@@ -1,0 +1,73 @@
+@{
+    // selected section
+    var current = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Active(string controller) =>
+        string.Equals(current, controller, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] – HotelHub Администрация</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/HotelHub.Web.styles.css" asp-append-version="true" />
+</head>
+<body class="admin-body">
+    <div class="admin-shell">
+        <nav id="adminSidebar" class="admin-sidebar offcanvas-lg offcanvas-start" data-bs-theme="dark" tabindex="-1" aria-label="Админ меню">
+            <div class="offcanvas-header d-lg-none">
+                <span class="fw-bold">HotelHub</span>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar" aria-label="Затвори"></button>
+            </div>
+            <div class="offcanvas-body d-flex flex-column">
+                <a class="admin-brand d-none d-lg-flex" asp-area="Admin" asp-controller="Hotels" asp-action="Index">
+                    HotelHub <small>Администрация</small>
+                </a>
+
+                <div class="admin-nav-group">
+                    <span class="admin-nav-title">Номенклатури</span>
+                    <a class="admin-nav-link @Active("RoomTypes")" asp-area="Admin" asp-controller="RoomTypes" asp-action="Index">Типове стаи</a>
+                    <a class="admin-nav-link @Active("MealPlans")" asp-area="Admin" asp-controller="MealPlans" asp-action="Index">Изхранвания</a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <span class="admin-nav-title">Структура</span>
+                    <a class="admin-nav-link @Active("Hotels")" asp-area="Admin" asp-controller="Hotels" asp-action="Index">Хотели</a>
+                    <a class="admin-nav-link @Active("Employees")" asp-area="Admin" asp-controller="Employees" asp-action="Index">Служители</a>
+                </div>
+
+                <div class="admin-nav-group">
+                    <span class="admin-nav-title">Резервации</span>
+                    <a class="admin-nav-link @Active("Reservations")" asp-area="Admin" asp-controller="Reservations" asp-action="Index">Всички резервации</a>
+                </div>
+
+                <div class="admin-user mt-auto">
+                    <span>@User.Identity?.Name</span>
+                    <a class="admin-nav-link" asp-area="Identity" asp-page="/Account/Manage/Index">Профил</a>
+                    <form method="post" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                        <button type="submit" class="admin-nav-link btn btn-link p-0">Изход</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+
+        <div class="admin-content">
+            <header class="admin-topbar d-lg-none">
+                <button type="button" class="btn btn-outline-secondary" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-controls="adminSidebar">Меню</button>
+                <span class="fw-bold">HotelHub</span>
+            </header>
+            <main class="admin-main">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,6 +1,7 @@
 using HotelHub.Data;
 using HotelHub.Data.Models.Auth;
 using HotelHub.Data.Seeding;
+using HotelHub.Services.Hotels;
 using HotelHub.Web.Infrastructure;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -25,6 +26,9 @@ namespace HotelHub.Web
                 .AddRoles<IdentityRole<Guid>>()
                 .AddEntityFrameworkStores<ApplicationDbContext>();
             builder.Services.AddControllersWithViews();
+
+            // services
+            builder.Services.AddScoped<IHotelService, HotelService>();
 
             var app = builder.Build();
 
@@ -61,6 +65,12 @@ namespace HotelHub.Web
             app.UseAuthorization();
 
             app.MapStaticAssets();
+            // /Admin → началната страница на администрацията е списъкът с хотели
+            app.MapAreaControllerRoute(
+                name: "admin",
+                areaName: "Admin",
+                pattern: "Admin/{controller=Hotels}/{action=Index}/{id?}")
+                .WithStaticAssets();
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")

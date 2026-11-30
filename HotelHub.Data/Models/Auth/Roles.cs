@@ -4,7 +4,7 @@ using System.Text;
 
 namespace HotelHub.Data.Models.Auth
 {
-    internal class Roles
+    public static class Roles
     {
         public const string Admin = "Admin";
         public const string Receptionist = "Receptionist";
