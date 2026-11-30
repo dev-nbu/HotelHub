@@ -100,7 +100,7 @@ namespace HotelHub.Data.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid?>("CreatedById")
+                    b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("CreatedBy_ID");
 
@@ -122,10 +122,10 @@ namespace HotelHub.Data.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<DateTime?>("ModifiedAt")
+                    b.Property<DateTime>("ModifiedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid?>("ModifiedById")
+                    b.Property<Guid>("ModifiedById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("ModifiedBy_ID");
 
@@ -182,7 +182,7 @@ namespace HotelHub.Data.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("CreatedByEmployee_ID");
 
-                    b.Property<Guid?>("CreatedById")
+                    b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("CreatedBy_ID");
 
@@ -198,10 +198,10 @@ namespace HotelHub.Data.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("HotelMealPlan_ID");
 
-                    b.Property<DateTime?>("ModifiedAt")
+                    b.Property<DateTime>("ModifiedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid?>("ModifiedById")
+                    b.Property<Guid>("ModifiedById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("ModifiedBy_ID");
 
@@ -259,7 +259,7 @@ namespace HotelHub.Data.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid?>("CreatedById")
+                    b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("CreatedBy_ID");
 
@@ -272,10 +272,10 @@ namespace HotelHub.Data.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
 
-                    b.Property<DateTime?>("ModifiedAt")
+                    b.Property<DateTime>("ModifiedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid?>("ModifiedById")
+                    b.Property<Guid>("ModifiedById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("ModifiedBy_ID");
 
@@ -311,7 +311,7 @@ namespace HotelHub.Data.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid?>("CreatedById")
+                    b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("CreatedBy_ID");
 
@@ -325,10 +325,10 @@ namespace HotelHub.Data.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("Hotel_ID");
 
-                    b.Property<DateTime?>("ModifiedAt")
+                    b.Property<DateTime>("ModifiedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid?>("ModifiedById")
+                    b.Property<Guid>("ModifiedById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("ModifiedBy_ID");
 
@@ -384,14 +384,14 @@ namespace HotelHub.Data.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid?>("CreatedById")
+                    b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("CreatedBy_ID");
 
-                    b.Property<DateTime?>("ModifiedAt")
+                    b.Property<DateTime>("ModifiedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid?>("ModifiedById")
+                    b.Property<Guid>("ModifiedById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("ModifiedBy_ID");
 
@@ -437,7 +437,7 @@ namespace HotelHub.Data.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid?>("CreatedById")
+                    b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("CreatedBy_ID");
 
@@ -449,10 +449,10 @@ namespace HotelHub.Data.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("MealPlan_ID");
 
-                    b.Property<DateTime?>("ModifiedAt")
+                    b.Property<DateTime>("ModifiedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid?>("ModifiedById")
+                    b.Property<Guid>("ModifiedById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("ModifiedBy_ID");
 
@@ -487,7 +487,7 @@ namespace HotelHub.Data.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid?>("CreatedById")
+                    b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("CreatedBy_ID");
 
@@ -495,10 +495,10 @@ namespace HotelHub.Data.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("Hotel_ID");
 
-                    b.Property<DateTime?>("ModifiedAt")
+                    b.Property<DateTime>("ModifiedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid?>("ModifiedById")
+                    b.Property<Guid>("ModifiedById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("ModifiedBy_ID");
 
@@ -538,7 +538,7 @@ namespace HotelHub.Data.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid?>("CreatedById")
+                    b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("CreatedBy_ID");
 
@@ -546,10 +546,10 @@ namespace HotelHub.Data.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("Hotel_ID");
 
-                    b.Property<DateTime?>("ModifiedAt")
+                    b.Property<DateTime>("ModifiedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid?>("ModifiedById")
+                    b.Property<Guid>("ModifiedById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("ModifiedBy_ID");
 
@@ -591,14 +591,14 @@ namespace HotelHub.Data.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid?>("CreatedById")
+                    b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("CreatedBy_ID");
 
-                    b.Property<DateTime?>("ModifiedAt")
+                    b.Property<DateTime>("ModifiedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid?>("ModifiedById")
+                    b.Property<Guid>("ModifiedById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("ModifiedBy_ID");
 
@@ -627,14 +627,14 @@ namespace HotelHub.Data.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid?>("CreatedById")
+                    b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("CreatedBy_ID");
 
-                    b.Property<DateTime?>("ModifiedAt")
+                    b.Property<DateTime>("ModifiedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<Guid?>("ModifiedById")
+                    b.Property<Guid>("ModifiedById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("ModifiedBy_ID");
 

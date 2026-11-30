@@ -1,18 +1,18 @@
 namespace HotelHub.Data.Models {
     /// <summary>
-    /// Audit полета за всички наши таблици (без Identity). Попълват се автоматично в ApplicationDbContext.SaveChanges.
+    /// Audit fields for all our tables (not Identity). Filled automatically in ApplicationDbContext.SaveChanges.
     /// </summary>
     public abstract class AuditableEntity {
         // UTC
         public DateTime CreatedAt { get; set; }
 
-        // без FK → колона CreatedBy_ID
-        public Guid? CreatedById { get; set; }
+        // no FK → column CreatedBy_ID; SystemUser.Id when there is no logged-in user
+        public Guid CreatedById { get; set; }
 
-        // UTC
-        public DateTime? ModifiedAt { get; set; }
+        // UTC; equals CreatedAt for a new record
+        public DateTime ModifiedAt { get; set; }
 
-        // без FK → колона ModifiedBy_ID
-        public Guid? ModifiedById { get; set; }
+        // no FK → column ModifiedBy_ID; equals CreatedById for a new record
+        public Guid ModifiedById { get; set; }
     }
 }
