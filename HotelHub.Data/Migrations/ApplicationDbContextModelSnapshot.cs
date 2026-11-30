@@ -588,12 +588,21 @@ namespace HotelHub.Data.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("ID");
 
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("CreatedBy_ID");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
 
                     b.Property<DateTime>("ModifiedAt")
                         .HasColumnType("datetime2");
@@ -610,6 +619,10 @@ namespace HotelHub.Data.Migrations
                     b.HasKey("Id")
                         .HasName("PK_MealPlans_ID");
 
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("UQ_MealPlans_Code");
+
                     b.HasIndex("Name")
                         .IsUnique()
                         .HasDatabaseName("UQ_MealPlans_Name");
@@ -624,12 +637,21 @@ namespace HotelHub.Data.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("ID");
 
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<Guid>("CreatedById")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("CreatedBy_ID");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
 
                     b.Property<DateTime>("ModifiedAt")
                         .HasColumnType("datetime2");
@@ -645,6 +667,10 @@ namespace HotelHub.Data.Migrations
 
                     b.HasKey("Id")
                         .HasName("PK_RoomTypes_ID");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("UQ_RoomTypes_Code");
 
                     b.HasIndex("Name")
                         .IsUnique()
