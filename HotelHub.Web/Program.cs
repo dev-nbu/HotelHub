@@ -28,6 +28,13 @@ namespace HotelHub.Web
 
             var app = builder.Build();
 
+            // init company
+            using (var scope = app.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+                await CompanySeeder.SeedAsync(db, builder.Configuration.GetSection("Company").Get<CompanySettings>());
+            }
+
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
