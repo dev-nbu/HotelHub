@@ -2,6 +2,7 @@ using HotelHub.Data;
 using HotelHub.Data.Models.Auth;
 using HotelHub.Data.Seeding;
 using HotelHub.Services.Hotels;
+using HotelHub.Services.Nomenclatures;
 using HotelHub.Web.Infrastructure;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -29,6 +30,7 @@ namespace HotelHub.Web
 
             // services
             builder.Services.AddScoped<IHotelService, HotelService>();
+            builder.Services.AddScoped<INomenclatureService, NomenclatureService>();
 
             var app = builder.Build();
 
