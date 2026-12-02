@@ -31,9 +31,8 @@ else {
             </thead>
             <tbody>
                 @foreach (var h in Model) {
-                    @* stretched-link spreads the name link over the whole row (position-relative on the tr),
-                       so a click anywhere opens the hotel; Ctrl+click / middle click still open a new tab *@
-                    <tr class="position-relative">
+                    @* inactive records stay visible, in italics *@
+                    <tr class="position-relative @(h.IsActive ? "" : "fst-italic")">
                         <td><a class="fw-semibold text-reset text-decoration-none stretched-link" asp-action="Details" asp-route-id="@h.Id">@h.Name</a></td>
                         <td>@h.City</td>
                         <td>@(h.Stars is int s ? new string('★', s) : "—")</td>

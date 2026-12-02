@@ -23,8 +23,8 @@ else {
             </thead>
             <tbody>
                 @foreach (var x in Model) {
-                    @* inactive records stay visible, but muted *@
-                    <tr class="@(x.IsActive ? "" : "text-secondary")">
+                    @* inactive records stay visible, in italics *@
+                    <tr class="@(x.IsActive ? "" : "fst-italic")">
                         <td><code>@x.Code</code></td>
                         <td class="fw-semibold">@x.Name</td>
                         <td>
