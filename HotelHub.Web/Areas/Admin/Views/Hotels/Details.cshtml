@@ -1,5 +1,5 @@
 @* the hotel page: /Admin/Hotels/New (empty form, other tabs locked) and /Admin/Hotels/Details/{id}?tab=... *@
-@model HotelHub.Web.Areas.Admin.Models.HotelPageModel
+@model HotelPageModel
 @{
     var saved = Model.Saved;
     ViewData["Title"] = saved?.Name ?? "Нов хотел";
@@ -29,7 +29,7 @@
 
 @* tabs are plain links (?tab=...); for a new hotel only the first one is available *@
 <ul class="nav nav-underline admin-tabs mb-4">
-    @foreach (var (key, label) in HotelHub.Web.Areas.Admin.Models.HotelPageModel.Tabs) {
+    @foreach (var (key, label) in HotelPageModel.Tabs) {
         <li class="nav-item">
             @if (key == Model.Tab) {
                 <span class="nav-link active" aria-current="page">@label</span>
@@ -44,7 +44,7 @@
     }
 </ul>
 
-@if (Model.Tab == HotelHub.Web.Areas.Admin.Models.HotelPageModel.General) {
+@if (Model.Tab == HotelPageModel.General) {
     @* data-track-changes: "Запази" is enabled only after a change, leaving with changes asks first (form-changes.js) *@
     <form asp-action="Save" method="post" class="admin-form-box" data-track-changes data-dirty="@(returnedWithErrors ? "true" : "false")">
         <input type="hidden" asp-for="Input.Id" />
