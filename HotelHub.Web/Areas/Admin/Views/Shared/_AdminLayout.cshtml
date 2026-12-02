@@ -36,12 +36,16 @@
                 <div class="admin-nav-group">
                     <span class="admin-nav-title">Структура</span>
                     <a class="admin-nav-link @Active("Hotels")" asp-area="Admin" asp-controller="Hotels" asp-action="Index">Хотели</a>
-                    <a class="admin-nav-link @Active("Employees")" asp-area="Admin" asp-controller="Employees" asp-action="Index">Служители</a>
+                    @* no controller yet; becomes a link when the page is added *@
+                    <span class="admin-nav-link disabled" aria-disabled="true" title="Скоро">Служители</span>
+                    @* <a class="admin-nav-link @Active("Employees")" asp-area="Admin" asp-controller="Employees" asp-action="Index">Служители</a> *@
                 </div>
 
                 <div class="admin-nav-group">
                     <span class="admin-nav-title">Резервации</span>
-                    <a class="admin-nav-link @Active("Reservations")" asp-area="Admin" asp-controller="Reservations" asp-action="Index">Всички резервации</a>
+                    @* no controller yet; becomes a link when the page is added *@
+                    <span class="admin-nav-link disabled" aria-disabled="true" title="Скоро">Всички резервации</span>
+                    @* <a class="admin-nav-link @Active("Reservations")" asp-area="Admin" asp-controller="Reservations" asp-action="Index">Всички резервации</a> *@
                 </div>
 
                 <div class="admin-user mt-auto">

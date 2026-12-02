@@ -21,6 +21,7 @@ body.admin-body { margin-bottom: 0; }
 .admin-nav-link { display: block; padding: .625rem .75rem; border-radius: .5rem; color: #d1d5db; font-size: .875rem; text-decoration: none; }
 .admin-nav-link:hover { color: #fff; background: #1f2937; }
 .admin-nav-link.active { color: #fff; background: #1f2937; font-weight: 600; }
+.admin-nav-link.disabled, .admin-nav-link.disabled:hover { color: #6b7280; background: none; cursor: not-allowed; }
 
 .admin-user { display: flex; flex-direction: column; gap: .375rem; padding: 1rem .75rem 0; border-top: 1px solid #1f2937; font-size: .8125rem; }
 .admin-user .admin-nav-link { padding: 0; font-size: .8125rem; text-align: left; }
