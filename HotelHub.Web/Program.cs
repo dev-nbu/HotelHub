@@ -27,6 +27,12 @@ namespace HotelHub.Web
                 .AddRoles<IdentityRole<Guid>>()
                 .AddEntityFrameworkStores<ApplicationDbContext>();
             builder.Services.AddControllersWithViews();
+            builder.Services.AddRouting(options => {
+                // generated links and redirects are lowercase (/admin/hotels/details/...); incoming URLs match in any case
+                options.LowercaseUrls = true;
+                // {controller:slugify} in a route pattern: MealPlans <-> meal-plans
+                options.ConstraintMap["slugify"] = typeof(SlugifyParameterTransformer);
+            });
 
             // services
             builder.Services.AddScoped<IHotelService, HotelService>();
@@ -71,11 +77,11 @@ namespace HotelHub.Web
             app.MapAreaControllerRoute(
                 name: "admin",
                 areaName: "Admin",
-                pattern: "Admin/{controller=Hotels}/{action=Index}/{id?}")
+                pattern: "admin/{controller:slugify=Hotels}/{action:slugify=Index}/{id?}")
                 .WithStaticAssets();
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}")
+                pattern: "{controller:slugify=Home}/{action:slugify=Index}/{id?}")
                 .WithStaticAssets();
             app.MapRazorPages()
                .WithStaticAssets();
