@@ -60,6 +60,10 @@
                 <span class="fw-bold">HotelHub</span>
             </header>
             <main class="admin-main">
+                @* one-time message after a redirect, e.g. "Хотелът е създаден." *@
+                @if (TempData["Success"] is string success) {
+                    <div class="alert alert-success" role="status">@success</div>
+                }
                 @RenderBody()
             </main>
         </div>

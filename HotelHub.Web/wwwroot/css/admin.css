@@ -35,6 +35,18 @@ body.admin-body { margin-bottom: 0; }
 .admin-table-box th { font-size: .8125rem; font-weight: 600; color: #4b5563; white-space: nowrap; }
 .admin-table-box td { vertical-align: middle; white-space: nowrap; }
 
+/* forms: a white box like the tables, actions in a bar at the bottom */
+.admin-form-box { background: #fff; border: 1px solid #e5e7eb; border-radius: .75rem; }
+.admin-form-box .form-label { font-size: .8125rem; font-weight: 600; color: #374151; }
+.admin-form-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; padding: 1rem 1.5rem; border-top: 1px solid #e5e7eb; background: #f9fafb; border-radius: 0 0 .75rem .75rem; }
+/* validation messages from asp-validation-for / jquery-validation, styled like Bootstrap's */
+.admin-main .input-validation-error { border-color: var(--bs-form-invalid-border-color); }
+.admin-main .field-validation-error { display: block; margin-top: .25rem; font-size: .875em; color: var(--bs-form-invalid-color); }
+
+/* hotel page tabs; a locked tab (new hotel) is shown, but greyed out */
+.admin-tabs { border-bottom: 1px solid #e5e7eb; }
+.admin-tabs .nav-link.disabled { color: #9ca3af; cursor: not-allowed; pointer-events: auto; }
+
 @media (max-width: 991.98px) {
     .admin-main { padding: 1.25rem 1rem; }
 }
