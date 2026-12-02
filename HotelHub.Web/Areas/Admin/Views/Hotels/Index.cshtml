@@ -26,6 +26,7 @@ else {
                     <th>Звезди</th>
                     <th>Стаи</th>
                     <th>Телефон</th>
+                    <th>Статус</th>
                 </tr>
             </thead>
             <tbody>
@@ -38,6 +39,14 @@ else {
                         <td>@(h.Stars is int s ? new string('★', s) : "—")</td>
                         <td>@h.RoomsCount</td>
                         <td class="text-secondary">@(h.Phone ?? "—")</td>
+                        <td>
+                            @if (h.IsActive) {
+                                <span class="badge text-bg-success">Активен</span>
+                            }
+                            else {
+                                <span class="badge text-bg-secondary">Неактивен</span>
+                            }
+                        </td>
                     </tr>
                 }
             </tbody>

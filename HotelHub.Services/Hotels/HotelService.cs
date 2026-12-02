@@ -13,8 +13,10 @@ namespace HotelHub.Services.Hotels {
                     h.City,
                     h.Stars,
                     h.Phone,
-                    db.Rooms.Count(r => r.HotelId == h.Id)))
-                .ToListAsync(ct);
+                    db.Rooms.Count(r => r.HotelId == h.Id),
+                    h.IsActive
+                 ))
+                 .ToListAsync(ct);
 
         public Task<HotelInput?> GetAsync(Guid id, CancellationToken ct = default) =>
             db.Hotels.AsNoTracking()
