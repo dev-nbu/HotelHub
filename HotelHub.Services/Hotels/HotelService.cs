@@ -26,6 +26,7 @@ namespace HotelHub.Services.Hotels {
                     Address = h.Address,
                     Stars = h.Stars,
                     Phone = h.Phone,
+                    IsActive = h.IsActive,
                 })
                 .FirstOrDefaultAsync(ct);
 
@@ -47,6 +48,7 @@ namespace HotelHub.Services.Hotels {
             hotel.Address = input.Address;
             hotel.Stars = input.Stars;
             hotel.Phone = input.Phone;
+            hotel.IsActive = input.IsActive;
             await db.SaveChangesAsync(ct);
 
             return hotel.Id;

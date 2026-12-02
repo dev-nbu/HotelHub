@@ -80,6 +80,13 @@
                 <input asp-for="Input.Phone" type="tel" class="form-control" maxlength="20" />
                 <span asp-validation-for="Input.Phone"></span>
             </div>
+            <div class="col-12">
+                <div class="form-check form-switch">
+                    <input asp-for="Input.IsActive" class="form-check-input" role="switch" />
+                    <label for="Input_IsActive" class="form-check-label">Активен</label>
+                </div>
+                <div class="form-text">Неактивният хотел остава в списъка, но не приема нови резервации.</div>
+            </div>
         </div>
 
         <div class="admin-form-actions">

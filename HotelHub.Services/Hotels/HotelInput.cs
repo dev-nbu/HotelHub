@@ -22,6 +22,7 @@ namespace HotelHub.Services.Hotels {
 
         [StringLength(20, ErrorMessage = "Телефонът е до 20 символа.")]
         public string? Phone { get; set => field = Clean(value); }
+        public bool IsActive { get; set; } = true;
 
         private static string? Clean(string? value) =>
             string.IsNullOrWhiteSpace(value) ? null : value.Trim();
