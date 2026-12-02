@@ -1,0 +1,7 @@
+@model IReadOnlyList<NomenclatureItem>
+@{
+    ViewData["Title"] = "Изхранвания";
+    ViewData["Description"] = "Общият списък с изхранвания. Всеки хотел избира кои от тях предлага и на каква цена.";
+}
+
+<partial name="_NomenclatureList" model="Model" />

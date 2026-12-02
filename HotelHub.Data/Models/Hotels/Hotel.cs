@@ -21,5 +21,6 @@ namespace HotelHub.Data.Models.Hotels {
 
         [MaxLength(20)]
         public string? Phone { get; set; }
+        public bool IsActive { get; set; } = true;
     }
 }

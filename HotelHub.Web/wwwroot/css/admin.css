@@ -1,0 +1,53 @@
+/* admin layout */
+/* site.css оставя 60px отдолу за футъра на публичния layout; тук футър няма, затова и излишен скрол */
+body.admin-body { margin-bottom: 0; }
+.admin-shell { display: flex; min-height: 100vh; background: #f6f7f9; }
+.admin-content { flex: 1; min-width: 0; }
+.admin-main { padding: 2rem 2.5rem; }
+
+/* sidebar */
+.admin-sidebar { background-color: #111827 !important; color: #d1d5db; }
+.admin-sidebar .offcanvas-body { gap: 1.75rem; padding: 1.5rem 1rem; }
+@media (min-width: 992px) {
+    .admin-sidebar { width: 240px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; }
+    .admin-sidebar .offcanvas-body { flex-grow: 1; }
+}
+
+.admin-brand { flex-direction: column; padding: 0 .75rem; color: #fff; font-size: 1.125rem; font-weight: 700; text-decoration: none; }
+.admin-brand small { font-size: .75rem; font-weight: 400; color: #9ca3af; }
+
+.admin-nav-group { display: flex; flex-direction: column; gap: .25rem; }
+.admin-nav-title { padding: 0 .75rem .375rem; font-size: .6875rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #9ca3af; }
+.admin-nav-link { display: block; padding: .625rem .75rem; border-radius: .5rem; color: #d1d5db; font-size: .875rem; text-decoration: none; }
+.admin-nav-link:hover { color: #fff; background: #1f2937; }
+.admin-nav-link.active { color: #fff; background: #1f2937; font-weight: 600; }
+.admin-nav-link.disabled, .admin-nav-link.disabled:hover { color: #6b7280; background: none; cursor: not-allowed; }
+
+.admin-user { display: flex; flex-direction: column; gap: .375rem; padding: 1rem .75rem 0; border-top: 1px solid #1f2937; font-size: .8125rem; }
+.admin-user .admin-nav-link { padding: 0; font-size: .8125rem; text-align: left; }
+.admin-user .admin-nav-link:hover { background: none; }
+
+/* phone */
+.admin-topbar { display: flex; gap: .75rem; align-items: center; padding: .75rem 1rem; background: #fff; border-bottom: 1px solid #e5e7eb; }
+
+/* tables */
+.admin-table-box { background: #fff; border: 1px solid #e5e7eb; border-radius: .75rem; overflow-x: auto; }
+.admin-table-box .table { margin-bottom: 0; }
+.admin-table-box th { font-size: .8125rem; font-weight: 600; color: #4b5563; white-space: nowrap; }
+.admin-table-box td { vertical-align: middle; white-space: nowrap; }
+
+/* forms: a white box like the tables, actions in a bar at the bottom */
+.admin-form-box { background: #fff; border: 1px solid #e5e7eb; border-radius: .75rem; }
+.admin-form-box .form-label { font-size: .8125rem; font-weight: 600; color: #374151; }
+.admin-form-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; padding: 1rem 1.5rem; border-top: 1px solid #e5e7eb; background: #f9fafb; border-radius: 0 0 .75rem .75rem; }
+/* validation messages from asp-validation-for / jquery-validation, styled like Bootstrap's */
+.admin-main .input-validation-error { border-color: var(--bs-form-invalid-border-color); }
+.admin-main .field-validation-error { display: block; margin-top: .25rem; font-size: .875em; color: var(--bs-form-invalid-color); }
+
+/* hotel page tabs; a locked tab (new hotel) is shown, but greyed out */
+.admin-tabs { border-bottom: 1px solid #e5e7eb; }
+.admin-tabs .nav-link.disabled { color: #9ca3af; cursor: not-allowed; pointer-events: auto; }
+
+@media (max-width: 991.98px) {
+    .admin-main { padding: 1.25rem 1rem; }
+}

@@ -1,0 +1,106 @@
+@* the hotel page: /Admin/Hotels/New (empty form, other tabs locked) and /Admin/Hotels/Details/{id}?tab=... *@
+@model HotelPageModel
+@{
+    var saved = Model.Saved;
+    ViewData["Title"] = saved?.Name ?? "Нов хотел";
+
+    // a form returned with errors already differs from what is stored, so it starts as "changed"
+    var returnedWithErrors = !ViewData.ModelState.IsValid;
+}
+
+<nav class="small text-secondary mb-3" aria-label="Път">
+    <a asp-action="Index">Хотели</a> / @(saved?.Name ?? "Нов хотел")
+</nav>
+
+<div class="mb-4">
+    <h1 class="h3 fw-bold mb-1">@(saved?.Name ?? "Нов хотел")</h1>
+    <p class="text-secondary mb-0">
+        @if (saved is null) {
+            <text>Попълни основните данни. Стаите, цените и служителите се добавят след записа.</text>
+        }
+        else {
+            @saved.City
+            @if (saved.Stars is int s) {
+                <text> · @(new string('★', s))</text>
+            }
+        }
+    </p>
+</div>
+
+@* tabs are plain links (?tab=...); for a new hotel only the first one is available *@
+<ul class="nav nav-underline admin-tabs mb-4">
+    @foreach (var (key, label) in HotelPageModel.Tabs) {
+        <li class="nav-item">
+            @if (key == Model.Tab) {
+                <span class="nav-link active" aria-current="page">@label</span>
+            }
+            else if (saved is null) {
+                <span class="nav-link disabled" aria-disabled="true" title="Запази хотела, за да отключиш този таб">@label</span>
+            }
+            else {
+                <a class="nav-link" asp-action="Details" asp-route-id="@saved.Id" asp-route-tab="@key">@label</a>
+            }
+        </li>
+    }
+</ul>
+
+@if (Model.Tab == HotelPageModel.General) {
+    @* data-track-changes: "Запази" is enabled only after a change, leaving with changes asks first (form-changes.js) *@
+    <form asp-action="Save" method="post" class="admin-form-box" data-track-changes data-dirty="@(returnedWithErrors ? "true" : "false")">
+        <input type="hidden" asp-for="Input.Id" />
+
+        <div class="row g-4 p-4">
+            <div class="col-md-6">
+                <label asp-for="Input.Name" class="form-label">Име <span class="text-danger">*</span></label>
+                <input asp-for="Input.Name" class="form-control" maxlength="100" autocomplete="off" />
+                <span asp-validation-for="Input.Name"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Input.City" class="form-label">Град <span class="text-danger">*</span></label>
+                <input asp-for="Input.City" class="form-control" maxlength="100" />
+                <span asp-validation-for="Input.City"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Input.Address" class="form-label">Адрес</label>
+                <input asp-for="Input.Address" class="form-control" maxlength="200" />
+                <span asp-validation-for="Input.Address"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Input.Stars" class="form-label">Звезди</label>
+                <select asp-for="Input.Stars" class="form-select">
+                    <option value="">— без категория —</option>
+                    @for (var i = 1; i <= 5; i++) {
+                        <option value="@i">@(new string('★', i))</option>
+                    }
+                </select>
+                <span asp-validation-for="Input.Stars"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Input.Phone" class="form-label">Телефон</label>
+                <input asp-for="Input.Phone" type="tel" class="form-control" maxlength="20" />
+                <span asp-validation-for="Input.Phone"></span>
+            </div>
+            <div class="col-12">
+                <div class="form-check form-switch">
+                    <input asp-for="Input.IsActive" class="form-check-input" role="switch" />
+                    <label for="Input_IsActive" class="form-check-label">Активен</label>
+                </div>
+                <div class="form-text">Неактивният хотел остава в списъка, но не приема нови резервации.</div>
+            </div>
+        </div>
+
+        <div class="admin-form-actions">
+            <span class="small text-secondary"><span class="text-danger">*</span> задължително · Enter в поле също записва</span>
+            <button type="submit" class="btn btn-primary">Запази</button>
+        </div>
+    </form>
+}
+else {
+    @* the lists inside the tabs come in the next step *@
+    <div class="admin-table-box p-4 text-secondary">Скоро.</div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/form-changes.js" asp-append-version="true"></script>
+}

@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
 
 namespace HotelHub.Data {
-    // ICurrentUser е незадължителен: без него (seed, тестове) CreatedBy_ID / ModifiedBy_ID остават NULL
+    // ICurrentUser is optional: without it (seed, tests) audit fields are set to SystemUser.Id
     public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, ICurrentUser? currentUser = null)
         : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>(options) {
 
@@ -26,7 +26,7 @@ namespace HotelHub.Data {
         public DbSet<Room> Rooms => Set<Room>();
         public DbSet<Reservation> Reservations => Set<Reservation>();
 
-        // ---------- audit: попълва се автоматично при всеки запис ----------
+        // ---------- audit: filled automatically on every save ----------
         public override int SaveChanges(bool acceptAllChangesOnSuccess) {
             ApplyAudit();
             return base.SaveChanges(acceptAllChangesOnSuccess);
@@ -39,18 +39,22 @@ namespace HotelHub.Data {
 
         private void ApplyAudit() {
             var now = DateTime.UtcNow;
-            var userId = currentUser?.UserId;
+            // no logged-in user (seeder, background job): the record is attributed to the system
+            var userId = currentUser?.UserId ?? SystemUser.Id;
             foreach (var entry in ChangeTracker.Entries<AuditableEntity>()) {
                 if (entry.State == EntityState.Added) {
-                    // ръчно зададените (напр. при импорт) се запазват
+                    // values set explicitly (e.g. on import) are kept
                     if (entry.Entity.CreatedAt == default) entry.Property(x => x.CreatedAt).CurrentValue = now;
-                    if (entry.Entity.CreatedById == null) entry.Property(x => x.CreatedById).CurrentValue = userId;
+                    if (entry.Entity.CreatedById == Guid.Empty) entry.Property(x => x.CreatedById).CurrentValue = userId;
+                    // new record: the last modification is the creation itself
+                    entry.Property(x => x.ModifiedAt).CurrentValue = entry.Entity.CreatedAt;
+                    entry.Property(x => x.ModifiedById).CurrentValue = entry.Entity.CreatedById;
                 }
                 else if (entry.State == EntityState.Modified) {
-                    // през entry, за да се маркират като променени и без DetectChanges
+                    // set through the entry so they are marked as modified even without DetectChanges
                     entry.Property(x => x.ModifiedAt).CurrentValue = now;
                     entry.Property(x => x.ModifiedById).CurrentValue = userId;
-                    // създаването никога не се презаписва
+                    // creation info is never overwritten
                     entry.Property(x => x.CreatedAt).IsModified = false;
                     entry.Property(x => x.CreatedById).IsModified = false;
                 }
@@ -58,33 +62,33 @@ namespace HotelHub.Data {
         }
 
         protected override void ConfigureConventions(ModelConfigurationBuilder builder) {
-            // всички цени: decimal(10,2)
+            // all prices: decimal(10,2)
             builder.Properties<decimal>().HavePrecision(10, 2);
 
-            // всички DateTime се пазят в UTC; при четене се маркират като UTC
+            // all DateTime values are stored in UTC and marked as UTC when read
             builder.Properties<DateTime>().HaveConversion<UtcDateTimeConverter>();
             builder.Properties<DateTime?>().HaveConversion<UtcDateTimeConverter>();
         }
 
         protected override void OnModelCreating(ModelBuilder builder) {
-            // Identity конфигурацията, задължително първо
+            // Identity configuration must come first
             base.OnModelCreating(builder);
 
-            // Identity таблиците в схема auth
+            // Identity tables in the auth schema
             builder.ConfigureAuthSchema();
 
-            // всички IEntityTypeConfiguration<T> от папка Configurations
+            // every IEntityTypeConfiguration<T> from the Configurations folder
             builder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
 
-            // нашите таблици: Restrict (не се трие запис, към който има връзки)
-            // изрично зададеното с OnDelete (напр. SetNull за Person → User) не се пипа
+            // our tables: Restrict (a referenced record cannot be deleted)
+            // behaviour set explicitly with OnDelete (e.g. SetNull for Person → User) is left as is
             foreach (var fk in builder.Model.GetEntityTypes()
                          .Where(t => typeof(AuditableEntity).IsAssignableFrom(t.ClrType))
                          .SelectMany(t => t.GetForeignKeys())
                          .Where(fk => ((IConventionForeignKey)fk).GetDeleteBehaviorConfigurationSource() != ConfigurationSource.Explicit))
                 fk.DeleteBehavior = DeleteBehavior.Restrict;
 
-            // последно, след цялата конфигурация
+            // last, after all other configuration
             builder.ApplyNamingConventions();
         }
     }

@@ -1,6 +1,8 @@
 using HotelHub.Data;
 using HotelHub.Data.Models.Auth;
 using HotelHub.Data.Seeding;
+using HotelHub.Services.Hotels;
+using HotelHub.Services.Nomenclatures;
 using HotelHub.Web.Infrastructure;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -25,8 +27,25 @@ namespace HotelHub.Web
                 .AddRoles<IdentityRole<Guid>>()
                 .AddEntityFrameworkStores<ApplicationDbContext>();
             builder.Services.AddControllersWithViews();
+            builder.Services.AddRouting(options => {
+                // generated links and redirects are lowercase (/admin/hotels/details/...); incoming URLs match in any case
+                options.LowercaseUrls = true;
+                // {controller:slugify} in a route pattern: MealPlans <-> meal-plans
+                options.ConstraintMap["slugify"] = typeof(SlugifyParameterTransformer);
+            });
+
+            // services
+            builder.Services.AddScoped<IHotelService, HotelService>();
+            builder.Services.AddScoped<INomenclatureService, NomenclatureService>();
 
             var app = builder.Build();
+
+            // init company
+            using (var scope = app.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+                await CompanySeeder.SeedAsync(db, builder.Configuration.GetSection("Company").Get<CompanySettings>());
+            }
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
@@ -54,9 +73,15 @@ namespace HotelHub.Web
             app.UseAuthorization();
 
             app.MapStaticAssets();
+            // /Admin → началната страница на администрацията е списъкът с хотели
+            app.MapAreaControllerRoute(
+                name: "admin",
+                areaName: "Admin",
+                pattern: "admin/{controller:slugify=Hotels}/{action:slugify=Index}/{id?}")
+                .WithStaticAssets();
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}")
+                pattern: "{controller:slugify=Home}/{action:slugify=Index}/{id?}")
                 .WithStaticAssets();
             app.MapRazorPages()
                .WithStaticAssets();
