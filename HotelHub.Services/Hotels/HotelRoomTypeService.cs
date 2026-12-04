@@ -15,7 +15,8 @@ namespace HotelHub.Services.Hotels {
                     hrt.RoomType.Code,
                     hrt.RoomType.Name,
                     hrt.PricePerNight,
-                    hrt.IsActive
+                    hrt.IsActive,
+                    db.Rooms.Count(r => r.HotelId == hrt.HotelId && r.RoomTypeId == hrt.RoomTypeId)
                 ))
                 .ToListAsync(ct);
         }
@@ -46,6 +47,19 @@ namespace HotelHub.Services.Hotels {
 
             db.HotelRoomTypes.Add(new HotelRoomType { HotelId = hotelId, RoomTypeId = roomTypeId, PricePerNight = price });
 
+            await db.SaveChangesAsync(ct);
+            return null;
+        }
+
+        public async Task<string?> DeleteAsync(Guid hotelId, Guid id, CancellationToken ct = default) {
+            var row = await db.HotelRoomTypes.FirstOrDefaultAsync(x => x.Id == id && x.HotelId == hotelId, ct);
+            if (row == null) return "Цената не е намерена.";
+
+            // rooms point to (hotel, room type) with Restrict: a type that has rooms can only be made inactive
+            if (await db.Rooms.AnyAsync(r => r.HotelId == hotelId && r.RoomTypeId == row.RoomTypeId, ct))
+                return "Има стаи от този тип. Направи го неактивен вместо това.";
+
+            db.HotelRoomTypes.Remove(row);
             await db.SaveChangesAsync(ct);
             return null;
         }

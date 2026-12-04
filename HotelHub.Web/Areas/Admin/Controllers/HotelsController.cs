@@ -96,6 +96,19 @@ namespace HotelHub.Web.Areas.Admin.Controllers {
             return View(nameof(Details), page);
         }
 
+        // POST from the "Премахни" button in the prices drawer
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeletePrice(Guid id, Guid priceId, CancellationToken ct) {
+            var error = await roomTypes.DeleteAsync(id, priceId, ct);
+            if (error == null)
+                TempData["Success"] = "Типът е премахнат.";
+            else
+                TempData["Error"] = error;
+
+            return RedirectToAction(nameof(Details), new { id, tab = HotelPageModel.Prices });
+        }
+
         // loads what the "Цени на стаи" tab shows; "with" makes a copy of the page with these filled in
         private async Task<HotelPageModel> WithPricesAsync(HotelPageModel page, Guid id, CancellationToken ct) {
             var prices = await roomTypes.GetAllAsync(id, ct);

@@ -10,5 +10,7 @@ namespace HotelHub.Services.Hotels {
         string RoomTypeCode,
         string RoomTypeName,
         decimal PricePerNight,
-        bool IsActive);
+        bool IsActive,
+        // rooms of this type in the hotel: while there are any, the price cannot be deleted
+        int RoomsCount);
 }

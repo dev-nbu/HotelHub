@@ -4,6 +4,10 @@
 
     // edit: the form has the Id of the price being changed; add: no Id
     var editing = Model.PriceInput.Id != null;
+
+    // delete: shown when editing; it works only while the hotel has no rooms of this type
+    var edited = Model.HotelRoomTypes.FirstOrDefault(x => x.Id == Model.PriceInput.Id);
+    var canDelete = edited != null && edited.RoomsCount == 0;
 }
 
 <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between mb-3">
@@ -101,6 +105,18 @@ else {
         }
 
         <div class="mt-auto pt-3 border-top d-flex justify-content-end gap-2">
+            @if (canDelete) {
+                @* posts this same form (with its antiforgery token) to DeletePrice; formnovalidate skips the field checks *@
+                <button type="submit" class="btn btn-outline-danger me-auto" formnovalidate
+                        asp-action="DeletePrice" asp-route-id="@hotelId" asp-route-priceId="@edited!.Id"
+                        onclick="return confirm('Да премахна ли този тип от хотела?')">Премахни</button>
+            }
+            else if (edited != null) {
+                @* why it is grey, on hover; a disabled button gets no mouse events, so the title is on a wrapper *@
+                <span class="d-inline-block me-auto" tabindex="0" title="Не може да се премахне: в хотела има стаи от този тип">
+                    <button type="button" class="btn btn-outline-secondary" disabled>Премахни</button>
+                </span>
+            }
             <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="offcanvas">Отказ</button>
             <button type="submit" class="btn btn-primary">Запази</button>
         </div>
