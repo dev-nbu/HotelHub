@@ -33,7 +33,7 @@ namespace HotelHub.Web.Areas.Admin.Controllers {
                     var row = page.HotelRoomTypes.FirstOrDefault(x => x.Id == edit);
                     if (row == null) return NotFound();
 
-                    var input = new HotelRoomTypeInput { Id = row.Id, RoomTypeId = row.RoomTypeId, PricePerNight = row.PricePerNight };
+                    var input = new HotelRoomTypeInput { Id = row.Id, RoomTypeId = row.RoomTypeId, PricePerNight = row.PricePerNight, IsActive = row.IsActive };
                     page = page with { PriceInput = input, PriceDrawerOpen = true };
                 }
                 else if (add) {

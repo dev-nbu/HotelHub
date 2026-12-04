@@ -13,5 +13,8 @@ namespace HotelHub.Services.Hotels {
         [Required(ErrorMessage = "Въведи цена.")]
         [Range(0, 99999999.99, ErrorMessage = "Цената трябва да е положителна.")]
         public decimal? PricePerNight { get; set; }
+
+        // inactive: the hotel no longer sells this type; a new one is always active
+        public bool IsActive { get; set; } = true;
     }
 }

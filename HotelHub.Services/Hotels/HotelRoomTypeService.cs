@@ -24,12 +24,13 @@ namespace HotelHub.Services.Hotels {
             if (input.RoomTypeId is not Guid roomTypeId || input.PricePerNight is not decimal price)
                 return "Попълни типа и цената.";
 
-            // edit: only the price of an existing row changes (the type stays, even if it was deactivated since)
+            // edit: the price and the status of an existing row change (the type stays, even if it was deactivated since)
             if (input.Id != null) {
                 var row = await db.HotelRoomTypes.FirstOrDefaultAsync(x => x.Id == input.Id && x.HotelId == hotelId, ct);
                 if (row == null) return "Цената не е намерена.";
 
                 row.PricePerNight = price;
+                row.IsActive = input.IsActive;
                 await db.SaveChangesAsync(ct);
                 return null;
             }
