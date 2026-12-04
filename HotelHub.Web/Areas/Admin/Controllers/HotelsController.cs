@@ -19,14 +19,27 @@ namespace HotelHub.Web.Areas.Admin.Controllers {
         }
 
         // GET /Admin/Hotels/Details/{id}?tab=rooms
+        // prices tab: ?add=true opens the empty drawer, ?edit={priceId} opens it with that price
         [HttpGet]
-        public async Task<IActionResult> Details(Guid id, string? tab, CancellationToken ct) {
+        public async Task<IActionResult> Details(Guid id, string? tab, bool add, Guid? edit, CancellationToken ct) {
             var hotel = await hotels.GetAsync(id, ct);
             if (hotel == null) return NotFound();
 
             var page = new HotelPageModel(hotel, hotel, HotelPageModel.NormalizeTab(tab));
-            if (page.Tab == HotelPageModel.Prices)
+            if (page.Tab == HotelPageModel.Prices) {
                 page = await WithPricesAsync(page, id, ct);
+
+                if (edit != null) {
+                    var row = page.HotelRoomTypes.FirstOrDefault(x => x.Id == edit);
+                    if (row == null) return NotFound();
+
+                    var input = new HotelRoomTypeInput { Id = row.Id, RoomTypeId = row.RoomTypeId, PricePerNight = row.PricePerNight };
+                    page = page with { PriceInput = input, PriceDrawerOpen = true };
+                }
+                else if (add) {
+                    page = page with { PriceDrawerOpen = true };
+                }
+            }
 
             return View(page);
         }
@@ -59,7 +72,7 @@ namespace HotelHub.Web.Areas.Admin.Controllers {
             return RedirectToAction(nameof(Details), new { id = hotelId });
         }
 
-        // POST from the drawer in "Цени на стаи": adds a room type with its price
+        // POST from the drawer in "Цени на стаи": adds a room type with its price or changes the price of an added one
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SavePrice(Guid id, [Bind(Prefix = "PriceInput")] HotelRoomTypeInput input, CancellationToken ct) {
@@ -78,7 +91,7 @@ namespace HotelHub.Web.Areas.Admin.Controllers {
             }
 
             // errors: the tab again, with the user's values; the drawer opens by itself
-            var page = new HotelPageModel(hotel, hotel, HotelPageModel.Prices) { PriceInput = input };
+            var page = new HotelPageModel(hotel, hotel, HotelPageModel.Prices) { PriceInput = input, PriceDrawerOpen = true };
             page = await WithPricesAsync(page, id, ct);
             return View(nameof(Details), page);
         }

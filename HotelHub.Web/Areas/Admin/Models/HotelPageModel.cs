@@ -22,8 +22,11 @@ namespace HotelHub.Web.Areas.Admin.Models {
         public IReadOnlyList<HotelRoomTypeItem> HotelRoomTypes { get; init; } = [];
         public IReadOnlyList<NomenclatureItem> RoomTypesOptions { get; init; } = [];
 
-        // the form in the prices drawer (the user's values after a failed save)
+        // the form in the prices drawer: empty (add), a row's values (edit) or the user's values after a failed save
         public HotelRoomTypeInput PriceInput { get; init; } = new();
+
+        // the drawer is open when the page loads (?add=true, ?edit={id} or returned with errors)
+        public bool PriceDrawerOpen { get; init; }
 
         public bool IsNew => Saved is null;
 
