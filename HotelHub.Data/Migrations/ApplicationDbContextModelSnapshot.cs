@@ -498,6 +498,9 @@ namespace HotelHub.Data.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("Hotel_ID");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
                     b.Property<DateTime>("ModifiedAt")
                         .HasColumnType("datetime2");
 

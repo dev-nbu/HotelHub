@@ -3,6 +3,10 @@
     var current = ViewContext.RouteData.Values["controller"]?.ToString();
     string Active(string controller) =>
         string.Equals(current, controller, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+
+    // one-time message after a redirect, e.g. "Хотелът е създаден."
+    var success = TempData["Success"] as string;
+    var error = TempData["Error"] as string;
 }
 <!DOCTYPE html>
 <html lang="bg">
@@ -64,10 +68,6 @@
                 <span class="fw-bold">HotelHub</span>
             </header>
             <main class="admin-main">
-                @* one-time message after a redirect, e.g. "Хотелът е създаден." *@
-                @if (TempData["Success"] is string success) {
-                    <div class="alert alert-success" role="status">@success</div>
-                }
                 @RenderBody()
             </main>
         </div>
@@ -76,6 +76,31 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @* one-time messages after a redirect: success hides itself after 3 seconds, an error stays until closed *@
+    @if (success != null || error != null) {
+        <div class="toast-container position-fixed top-0 end-0 p-3">
+            @if (success != null) {
+                <div class="toast align-items-center text-bg-success border-0" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="3000">
+                    <div class="d-flex">
+                        <div class="toast-body">✓ @success</div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Затвори"></button>
+                    </div>
+                </div>
+            }
+            @if (error != null) {
+                <div class="toast align-items-center text-bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
+                    <div class="d-flex">
+                        <div class="toast-body">@error</div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Затвори"></button>
+                    </div>
+                </div>
+            }
+        </div>
+        <script>
+            document.querySelectorAll(".toast").forEach(t => bootstrap.Toast.getOrCreateInstance(t).show());
+        </script>
+    }
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

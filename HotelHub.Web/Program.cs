@@ -6,6 +6,7 @@ using HotelHub.Services.Nomenclatures;
 using HotelHub.Web.Infrastructure;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 
 namespace HotelHub.Web
 {
@@ -14,6 +15,13 @@ namespace HotelHub.Web
         public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            // Bulgarian everywhere (dates, names), but a dot as the decimal separator:
+            // <input type="number"> always sends "80.50", and the server must not depend on the machine's language
+            var culture = (CultureInfo)CultureInfo.GetCultureInfo("bg-BG").Clone();
+            culture.NumberFormat.NumberDecimalSeparator = ".";
+            CultureInfo.DefaultThreadCurrentCulture = culture;
+            CultureInfo.DefaultThreadCurrentUICulture = culture;
 
             // Add services to the container.
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
@@ -35,8 +43,9 @@ namespace HotelHub.Web
             });
 
             // services
-            builder.Services.AddScoped<IHotelService, HotelService>();
             builder.Services.AddScoped<INomenclatureService, NomenclatureService>();
+            builder.Services.AddScoped<IHotelService, HotelService>();
+            builder.Services.AddScoped<IHotelRoomTypeService, HotelRoomTypeService>();
 
             var app = builder.Build();
 
