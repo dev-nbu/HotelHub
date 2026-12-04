@@ -3,7 +3,7 @@ using HotelHub.Web.Areas.Admin.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HotelHub.Web.Areas.Admin.Controllers {
-    public class HotelsController(IHotelService hotels) : AdminController {
+    public class HotelsController(IHotelService hotels, IHotelRoomTypeService roomTypes) : AdminController {
         // GET /Admin, /Admin/Hotels
         public async Task<IActionResult> Index(CancellationToken ct) =>
             View(await hotels.GetAllAsync(ct));
@@ -17,7 +17,12 @@ namespace HotelHub.Web.Areas.Admin.Controllers {
         [HttpGet]
         public async Task<IActionResult> Details(Guid id, string? tab, CancellationToken ct) {
             if (await hotels.GetAsync(id, ct) is not { } hotel) return NotFound();
-            return View(new HotelPageModel(hotel, hotel, HotelPageModel.NormalizeTab(tab)));
+
+            var page = new HotelPageModel(hotel, hotel, HotelPageModel.NormalizeTab(tab));
+            if (page.Tab == HotelPageModel.Prices)
+                page = page with { RoomTypes = await roomTypes.GetAllAsync(id, ct) };
+
+            return View(page);
         }
 
         // POST from the "Основни данни" form; on success redirects back (refresh does not resend the form)

@@ -70,30 +70,33 @@
                 <select asp-for="Input.Stars" class="form-select">
                     <option value="">— без категория —</option>
                     @for (var i = 1; i <= 5; i++) {
-                        <option value="@i">@(new string('★', i))</option>
-                    }
-                </select>
-                <span asp-validation-for="Input.Stars"></span>
-            </div>
-            <div class="col-md-6">
-                <label asp-for="Input.Phone" class="form-label">Телефон</label>
-                <input asp-for="Input.Phone" type="tel" class="form-control" maxlength="20" />
-                <span asp-validation-for="Input.Phone"></span>
-            </div>
-            <div class="col-12">
-                <div class="form-check form-switch">
-                    <input asp-for="Input.IsActive" class="form-check-input" role="switch" />
-                    <label for="Input_IsActive" class="form-check-label">Активен</label>
+                                <option value="@i">@(new string('★', i))</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Input.Stars"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Input.Phone" class="form-label">Телефон</label>
+                        <input asp-for="Input.Phone" type="tel" class="form-control" maxlength="20" />
+                        <span asp-validation-for="Input.Phone"></span>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-check form-switch">
+                            <input asp-for="Input.IsActive" class="form-check-input" role="switch" />
+                            <label for="Input_IsActive" class="form-check-label">Активен</label>
+                        </div>
+                        <div class="form-text">Неактивният хотел остава в списъка, но не приема нови резервации.</div>
+                    </div>
                 </div>
-                <div class="form-text">Неактивният хотел остава в списъка, но не приема нови резервации.</div>
-            </div>
-        </div>
 
-        <div class="admin-form-actions">
-            <span class="small text-secondary"><span class="text-danger">*</span> задължително · Enter в поле също записва</span>
-            <button type="submit" class="btn btn-primary">Запази</button>
-        </div>
-    </form>
+                <div class="admin-form-actions">
+                    <span class="small text-secondary"><span class="text-danger">*</span> задължително · Enter в поле също записва</span>
+                    <button type="submit" class="btn btn-primary">Запази</button>
+                </div>
+            </form>
+}
+else if (Model.Tab == HotelPageModel.Prices) {
+    <partial name="_HotelRoomTypes" model="Model.RoomTypes" />
 }
 else {
     @* the lists inside the tabs come in the next step *@

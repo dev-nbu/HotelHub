@@ -6,15 +6,19 @@ namespace HotelHub.Web.Areas.Admin.Models {
     // Saved: the hotel as stored, for the page header; null for a new hotel
     public record HotelPageModel(HotelInput Input, HotelInput? Saved, string Tab) {
         public const string General = "general";
+        public const string Prices = "prices";
 
         // tab key in the URL (?tab=...) and its label
         public static readonly IReadOnlyList<(string Key, string Label)> Tabs = [
             (General, "Основни данни"),
-            ("prices", "Цени на стаи"),
+            (Prices, "Цени на стаи"),
             ("rooms", "Стаи"),
             ("meals", "Изхранване"),
             ("staff", "Служители"),
         ];
+
+        // the "Цени на стаи" tab; loaded only when that tab is open
+        public IReadOnlyList<HotelRoomTypeItem> RoomTypes { get; init; } = [];
 
         public bool IsNew => Saved is null;
 

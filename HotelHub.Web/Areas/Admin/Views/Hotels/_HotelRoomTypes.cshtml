@@ -1,0 +1,30 @@
+﻿@model IReadOnlyList<HotelRoomTypeItem>
+
+@if (Model.Count == 0) {
+    <div class="admin-table-box p-4 text-secondary">
+        Хотелът още не предлага типове стаи.
+    </div>
+}
+else {
+    <div class="admin-table-box">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Код</th>
+                    <th>Тип стая</th>
+                    <th class="text-end">Цена / нощ</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var x in Model) {
+                    <tr>
+                        <td><code>@x.RoomTypeCode</code></td>
+                        <td class="fw-semibold">@x.RoomTypeName</td>
+                        <td class="text-end">@x.PricePerNight.ToString("N2") €</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p class="small text-secondary mt-2">Общо: @Model.Count</p>
+}
