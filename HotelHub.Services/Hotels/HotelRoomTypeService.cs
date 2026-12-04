@@ -14,7 +14,8 @@ namespace HotelHub.Services.Hotels {
                     hrt.RoomTypeId,
                     hrt.RoomType.Code,
                     hrt.RoomType.Name,
-                    hrt.PricePerNight
+                    hrt.PricePerNight,
+                    hrt.IsActive
                 ))
                 .ToListAsync(ct);
         }

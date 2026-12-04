@@ -9,5 +9,6 @@ namespace HotelHub.Services.Hotels {
         Guid RoomTypeId,
         string RoomTypeCode,
         string RoomTypeName,
-        decimal PricePerNight);
+        decimal PricePerNight,
+        bool IsActive);
 }

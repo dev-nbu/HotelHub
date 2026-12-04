@@ -23,17 +23,26 @@ else {
                 <tr>
                     <th>Код</th>
                     <th>Тип стая</th>
+                    <th>Статус</th>
                     <th class="text-end">Цена / нощ</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach (var x in Model.HotelRoomTypes) {
-                    @* the whole row is the link (stretched-link): it opens the drawer with this price *@
-                    <tr class="position-relative">
+                    @* the whole row is the link (stretched-link): it opens the drawer with this price; inactive types stay visible, in italics *@
+                    <tr class="position-relative @(x.IsActive ? "" : "fst-italic")">
                         <td><code>@x.RoomTypeCode</code></td>
                         <td>
                             <a class="fw-semibold text-reset text-decoration-none stretched-link"
                                asp-action="Details" asp-route-id="@hotelId" asp-route-tab="@HotelPageModel.Prices" asp-route-edit="@x.Id">@x.RoomTypeName</a>
+                        </td>
+                        <td>
+                            @if (x.IsActive) {
+                                <span class="badge text-bg-success">Активен</span>
+                            }
+                            else {
+                                <span class="badge text-bg-secondary">Неактивен</span>
+                            }
                         </td>
                         <td class="text-end">@x.PricePerNight.ToString("N2") €</td>
                     </tr>
