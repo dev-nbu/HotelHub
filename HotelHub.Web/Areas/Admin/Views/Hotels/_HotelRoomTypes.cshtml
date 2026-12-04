@@ -1,6 +1,11 @@
-﻿@model IReadOnlyList<HotelRoomTypeItem>
+﻿@model HotelPageModel
 
-@if (Model.Count == 0) {
+<div class="d-flex flex-wrap gap-3 align-items-center justify-content-between mb-3">
+    <p class="text-secondary mb-0">Типовете стаи, които хотелът предлага, и цената им за нощ.</p>
+    <button type="button" class="btn btn-primary" data-bs-toggle="offcanvas" data-bs-target="#priceDrawer">+ Добави</button>
+</div>
+
+@if (Model.HotelRoomTypes.Count == 0) {
     <div class="admin-table-box p-4 text-secondary">
         Хотелът още не предлага типове стаи.
     </div>
@@ -16,8 +21,9 @@ else {
                 </tr>
             </thead>
             <tbody>
-                @foreach (var x in Model) {
-                    <tr>
+                @foreach (var x in Model.HotelRoomTypes) {
+                    @* a click on the row opens the drawer; TODO: fill the form with this row *@
+                    <tr role="button" data-bs-toggle="offcanvas" data-bs-target="#priceDrawer">
                         <td><code>@x.RoomTypeCode</code></td>
                         <td class="fw-semibold">@x.RoomTypeName</td>
                         <td class="text-end">@x.PricePerNight.ToString("N2") €</td>
@@ -26,5 +32,51 @@ else {
             </tbody>
         </table>
     </div>
-    <p class="small text-secondary mt-2">Общо: @Model.Count</p>
+    <p class="small text-secondary mt-2">Общо: @Model.HotelRoomTypes.Count</p>
+}
+
+@* add / edit a price *@
+<div class="offcanvas offcanvas-end" tabindex="-1" id="priceDrawer" aria-labelledby="priceDrawerTitle">
+    <div class="offcanvas-header border-bottom">
+        <h2 class="offcanvas-title h5 fw-bold" id="priceDrawerTitle">Цена на тип стая</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Затвори"></button>
+    </div>
+    <form asp-action="SavePrice" asp-route-id="@Model.Saved!.Id" method="post" class="offcanvas-body d-flex flex-column">
+        <div class="mb-3">
+            <label asp-for="PriceInput.RoomTypeId" class="form-label">Тип стая <span class="text-danger">*</span></label>
+            <select asp-for="PriceInput.RoomTypeId" class="form-select">
+                <option value="">— избери —</option>
+                @foreach (var rt in Model.RoomTypesOptions) {
+                    @* inactive types and types the hotel already offers cannot be chosen *@
+                    var added = Model.HotelRoomTypes.Any(x => x.RoomTypeId == rt.Id);
+                    var disabled = !rt.IsActive || added;
+                    <option value="@rt.Id" disabled="@disabled" class="@(disabled ? "fst-italic" : "")">
+                        @rt.Name (@rt.Code)@(added ? " – вече добавен" : !rt.IsActive ? " – неактивен" : "")
+                    </option>
+                }
+            </select>
+            <span asp-validation-for="PriceInput.RoomTypeId"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="PriceInput.PricePerNight" class="form-label">Цена / нощ <span class="text-danger">*</span></label>
+            <div class="input-group">
+                <input asp-for="PriceInput.PricePerNight" type="number" class="form-control" min="0" step="0.01" />
+                <span class="input-group-text">€</span>
+            </div>
+            <span asp-validation-for="PriceInput.PricePerNight"></span>
+        </div>
+
+        <div class="mt-auto pt-3 border-top d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="offcanvas">Отказ</button>
+            <button type="submit" class="btn btn-primary">Запази</button>
+        </div>
+    </form>
+</div>
+
+@* returned with errors: open the drawer again (bootstrap is loaded at the end of the layout) *@
+@if (!ViewData.ModelState.IsValid) {
+    <script>
+        document.addEventListener("DOMContentLoaded", () =>
+            bootstrap.Offcanvas.getOrCreateInstance("#priceDrawer").show());
+    </script>
 }

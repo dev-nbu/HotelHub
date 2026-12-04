@@ -1,4 +1,5 @@
 using HotelHub.Services.Hotels;
+using HotelHub.Services.Nomenclatures;
 
 namespace HotelHub.Web.Areas.Admin.Models {
     // the hotel page (/Admin/Hotels/New and /Admin/Hotels/Details/{id})
@@ -18,7 +19,11 @@ namespace HotelHub.Web.Areas.Admin.Models {
         ];
 
         // the "Цени на стаи" tab; loaded only when that tab is open
-        public IReadOnlyList<HotelRoomTypeItem> RoomTypes { get; init; } = [];
+        public IReadOnlyList<HotelRoomTypeItem> HotelRoomTypes { get; init; } = [];
+        public IReadOnlyList<NomenclatureItem> RoomTypesOptions { get; init; } = [];
+
+        // the form in the prices drawer (the user's values after a failed save)
+        public HotelRoomTypeInput PriceInput { get; init; } = new();
 
         public bool IsNew => Saved is null;
 
