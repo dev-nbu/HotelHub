@@ -10,8 +10,8 @@ namespace HotelHub.Web.Areas.Admin.Models {
         // tab key in the URL (?tab=...) and its label
         public static readonly IReadOnlyList<(string Key, string Label)> Tabs = [
             (General, "Основни данни"),
-            ("rooms", "Стаи"),
             ("prices", "Цени на стаи"),
+            ("rooms", "Стаи"),
             ("meals", "Изхранване"),
             ("staff", "Служители"),
         ];
