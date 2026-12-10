@@ -46,6 +46,7 @@ namespace HotelHub.Web
             builder.Services.AddScoped<INomenclatureService, NomenclatureService>();
             builder.Services.AddScoped<IHotelService, HotelService>();
             builder.Services.AddScoped<IHotelRoomTypeService, HotelRoomTypeService>();
+            builder.Services.AddScoped<IHotelMealPlanService, HotelMealPlanService>();
 
             var app = builder.Build();
 
