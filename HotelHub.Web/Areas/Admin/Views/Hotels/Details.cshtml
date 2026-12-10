@@ -98,6 +98,10 @@
 else if (Model.Tab == HotelPageModel.Prices) {
     <partial name="_HotelRoomTypes" />
 }
+else if (Model.Tab == HotelPageModel.Meals)
+{
+    <partial name="_HotelMealPlans" />
+}
 else {
     @* the lists inside the tabs come in the next step *@
     <div class="admin-table-box p-4 text-secondary">Скоро.</div>
