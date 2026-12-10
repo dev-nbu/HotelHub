@@ -1,0 +1,133 @@
+﻿@model HotelPageModel
+@{
+    var hotelId = Model.Saved!.Id;
+
+    // edit: the form has the Id of the meal plan being changed; add: no Id
+    var editing = Model.MealInput.Id != null;
+
+    // delete: shown when editing; it works only while the hotel has no reservations with this meal plan
+    var edited = Model.HotelMealPlans.FirstOrDefault(x => x.Id == Model.MealInput.Id);
+    var canDelete = edited != null && edited.ReservationsCount == 0;
+}
+
+<div class="d-flex flex-wrap gap-3 align-items-center justify-content-between mb-3">
+    <p class="text-secondary mb-0">Плановете за изхранване, които хотелът предлага, и цената им на вечер.</p>
+    <a class="btn btn-primary" asp-action="Details" asp-route-id="@hotelId" asp-route-tab="@HotelPageModel.Meals" asp-route-add="true">+ Добави</a>
+</div>
+
+@if (Model.HotelMealPlans.Count == 0)
+{
+    <div class="admin-table-box p-4 text-secondary">
+        Хотелът още не предлага планове за изхранване.
+    </div>
+}
+else
+{
+    <div class="admin-table-box">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Код</th>
+                    <th>Изхранване</th>
+                    <th class="text-end">Възрастен / нощ</th>
+                    <th class="text-end">Дете / нощ</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var x in Model.HotelMealPlans)
+                {
+                    @* the whole row is the link (stretched-link): it opens the drawer with this meal plan *@
+                    <tr class="position-relative">
+                        <td><code>@x.MealPlanCode</code></td>
+                        <td>
+                            <a class="fw-semibold text-reset text-decoration-none stretched-link"
+                               asp-action="Details" asp-route-id="@hotelId" asp-route-tab="@HotelPageModel.Meals" asp-route-edit="@x.Id">@x.MealPlanName</a>
+                        </td>
+                        <td class="text-end">@x.AdultPrice.ToString("N2") €</td>
+                        <td class="text-end">@x.ChildPrice.ToString("N2") €</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p class="small text-secondary mt-2">Общо: @Model.HotelMealPlans.Count</p>
+}
+
+@* add / edit a meal plan *@
+<div class="offcanvas offcanvas-end" tabindex="-1" id="mealDrawer" aria-labelledby="mealDrawerTitle">
+    <div class="offcanvas-header border-bottom">
+        <h2 class="offcanvas-title h5 fw-bold" id="mealDrawerTitle">@(editing ? "Промяна на цени" : "Ново изхранване")</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Затвори"></button>
+    </div>
+    <form asp-action="SaveMeal" asp-route-id="@hotelId" method="post" class="offcanvas-body d-flex flex-column">
+        <input type="hidden" asp-for="MealInput.Id" />
+
+        <div class="mb-3">
+            <label asp-for="MealInput.MealPlanId" class="form-label">Изхранване <span class="text-danger">*</span></label>
+            @if (editing)
+            {
+                @* edit: the plan cannot change, only the prices; a disabled select is not sent with the form, so the id goes here *@
+                <input type="hidden" name="MealInput.MealPlanId" value="@Model.MealInput.MealPlanId" />
+            }
+            <select asp-for="MealInput.MealPlanId" class="form-select" disabled="@editing">
+                <option value="">— избери —</option>
+                @foreach (var mp in Model.MealPlansOptions)
+                {
+                    @* inactive plans and plans the hotel already offers cannot be chosen (the edited one is shown as it is) *@
+                    var added = Model.HotelMealPlans.Any(x => x.MealPlanId == mp.Id) && mp.Id != Model.MealInput.MealPlanId;
+                    var disabled = !mp.IsActive || added;
+                    <option value="@mp.Id" disabled="@disabled" class="@(disabled ? "fst-italic" : "")">
+                        @mp.Name (@mp.Code)@(added ? " – вече добавен" : !mp.IsActive ? " – неактивен" : "")
+                    </option>
+                }
+            </select>
+            <span asp-validation-for="MealInput.MealPlanId"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="MealInput.AdultPrice" class="form-label">Цена възрастен / нощ <span class="text-danger">*</span></label>
+            <div class="input-group">
+                <input asp-for="MealInput.AdultPrice" type="number" class="form-control" min="0" step="0.01" />
+                <span class="input-group-text">€</span>
+            </div>
+            <span asp-validation-for="MealInput.AdultPrice"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="MealInput.ChildPrice" class="form-label">Цена дете / нощ <span class="text-danger">*</span></label>
+            <div class="input-group">
+                <input asp-for="MealInput.ChildPrice" type="number" class="form-control" min="0" step="0.01" />
+                <span class="input-group-text">€</span>
+            </div>
+            <span asp-validation-for="MealInput.ChildPrice"></span>
+        </div>
+
+        <div class="mt-auto pt-3 border-top d-flex justify-content-end gap-2">
+            @if (canDelete)
+            {
+                @* posts this same form (with its antiforgery token) to DeleteMeal; formnovalidate skips the field checks *@
+                <button type="submit" class="btn btn-outline-danger me-auto" formnovalidate
+                        asp-action="DeleteMeal" asp-route-id="@hotelId" asp-route-mealId="@edited!.Id"
+                        onclick="return confirm('Да премахна ли това изхранване от хотела?')">
+                    Премахни
+                </button>
+            }
+            else if (edited != null)
+            {
+                @* why it is grey, on hover; a disabled button gets no mouse events, so the title is on a wrapper *@
+                <span class="d-inline-block me-auto" tabindex="0" title="Не може да се премахне: в хотела има резервации с този план">
+                    <button type="button" class="btn btn-outline-secondary" disabled>Премахни</button>
+                </span>
+            }
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="offcanvas">Отказ</button>
+            <button type="submit" class="btn btn-primary">Запази</button>
+        </div>
+    </form>
+</div>
+
+@* add, edit or returned with errors: the drawer opens with the page (bootstrap is loaded at the end of the layout) *@
+@if (Model.MealDrawerOpen)
+{
+    <script>
+        document.addEventListener("DOMContentLoaded", () =>
+            bootstrap.Offcanvas.getOrCreateInstance("#mealDrawer").show());
+    </script>
+}
